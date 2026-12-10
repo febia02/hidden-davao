@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hidden Davao is a curated guide to coffee shops around Davao City. Find your next favorite café, browse by vibe, and save places to visit.">
+  <meta name="theme-color" content="#e8efe2">
+  <title>Hidden Davao — A little guide to Davao's coffee scene</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Hidden Davao home">
+      <span class="brand-mark" aria-hidden="true">hd.</span>
+      <span class="brand-name">hidden <strong>davao</strong></span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#explore">Explore</a>
+      <a href="#favorites">My saved cafés <span class="saved-count" id="nav-saved-count">0</span></a>
+      <a href="#about">Our story</a>
+    </nav>
+    <a class="header-cta" href="#explore">Find a café <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE DAVAO COFFEE GUIDE</p>
+        <h1>Good coffee.<br><em>Lovely little</em> places.</h1>
+        <p class="hero-description">A curated corner for finding cafés around Davao City — from slow mornings and study dates to spontaneous coffee runs.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#explore">Explore cafés <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#about">Get to know us <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span aria-hidden="true">✳</span> Made for curious coffee people in Davao.</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative coffee and strawberry illustration">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Coffee being prepared on a café counter">
+        </div>
+        <div class="floating-note note-top">a little café<br>daydream ♡</div>
+        <div class="floating-note note-bottom"><span>☘</span> brewed locally</div>
+        <div class="hero-stamp" aria-hidden="true">SIP<br> SLOW<br> ✳</div>
+      </div>
+      <div class="hero-bottomline"><span>DAVAO CITY, PHILIPPINES</span><span>EST. 2026 · A LOCAL GUIDE</span></div>
+    </section>
+
+    <section class="intro-strip">
+      <p>For the matcha lovers, the espresso people, the café hoppers, and everyone in between.</p>
+      <span aria-hidden="true">✿</span>
+    </section>
+
+    <section class="explore-section section-wrap" id="explore">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE CAFÉ DIRECTORY</p>
+          <h2>Find your <em>kind</em> of coffee place.</h2>
+          <p class="section-subtitle">A few local spots worth adding to your next coffee crawl.</p>
+        </div>
+        <span class="handwritten">your next stop<br>is right here ↙</span>
+      </div>
+
+      <div class="directory-tools">
+        <label class="search-box" for="cafe-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="cafe-search" type="search" placeholder="Search café or neighborhood..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="filter-row" id="filter-row" aria-label="Filter cafés by category">
+          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All cafés</button>
+          <button class="filter-chip" type="button" data-filter="specialty" aria-pressed="false">Specialty coffee</button>
+          <button class="filter-chip" type="button" data-filter="garden" aria-pressed="false">Garden & outdoor</button>
+          <button class="filter-chip" type="button" data-filter="matcha" aria-pressed="false">Matcha-friendly</button>
+          <button class="filter-chip" type="button" data-filter="dessert" aria-pressed="false">Coffee & dessert</button>
+        </div>
+      </div>
+
+      <div class="results-line">
+        <p id="results-count" aria-live="polite">Showing cafés</p>
+        <label class="sort-control" for="sort-select">Sort
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="name">Name: A–Z</option>
+            <option value="area">Neighborhood</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="cafe-grid" id="cafe-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">☕</span>
+        <h3>No cafés found just yet.</h3>
+        <p>Try another search or clear your filters to keep exploring.</p>
+        <button class="button button-secondary" id="clear-filters" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="favorites-section" id="favorites">
+      <div class="section-wrap favorites-inner">
+        <div class="favorites-copy">
+          <p class="eyebrow">A LITTLE LIST FOR LATER</p>
+          <h2>Your next coffee date,<br><em>saved.</em></h2>
+          <p>Tap the heart on any café card and keep a shortlist of places you want to visit. Your saved list stays in this browser.</p>
+          <a class="button button-light" href="#explore">Find a place to save <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="favorites-card">
+          <div class="favorites-card-top"><span>YOUR LITTLE SHORTLIST</span><span aria-hidden="true">♡</span></div>
+          <div class="saved-preview" id="saved-preview">
+            <span class="preview-heart">♡</span>
+            <p>Your saved cafés will appear here.</p>
+          </div>
+          <a href="#explore" class="favorites-browse-link">Browse the directory →</a>
+        </div>
+        <span class="favorites-flower" aria-hidden="true">✿</span>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-art">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Warm and welcoming coffee shop interior">
+        <span class="about-caption">a city full of little discoveries ♡</span>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">A NOTE FROM US</p>
+        <h2>More than a cup.<br><em>It's the place.</em></h2>
+        <p>Hidden Davao is a student-made café discovery guide created for people who love finding new corners of the city. We bring café information together in one place so your next coffee date, solo study afternoon, or spontaneous detour is a little easier to plan.</p>
+        <p>We are starting with a small curated list and hope to keep growing it with thoughtful discoveries from around Davao City.</p>
+        <div class="about-signoff">See you over coffee, <span>Hidden Davao ✿</span></div>
+      </div>
+    </section>
+
+    <section class="submit-banner">
+      <div class="section-wrap submit-inner">
+        <div><p class="eyebrow">KNOW A LITTLE GEM?</p><h2>Have a café we should know?</h2><p>Help this local guide grow by sharing a place worth discovering.</p></div>
+        <a class="button button-primary" href="mailto:hiddendavao@example.com?subject=Coffee%20shop%20suggestion">Suggest a café ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main section-wrap">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">hd.</span><span class="brand-name">hidden <strong>davao</strong></span></a>
+      <p>A little guide to Davao's coffee scene.<br>Made with care (and probably caffeine).</p>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </div>
+    <div class="footer-bottom section-wrap"><span>© 2026 HIDDEN DAVAO · STUDENT PROJECT</span><span>LOCAL FINDS, GOOD TIMES, GREAT COFFEE.</span></div>
+  </footer>
+
+  <dialog class="cafe-dialog" id="cafe-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close café details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
